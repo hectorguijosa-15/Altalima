@@ -9,21 +9,37 @@ use App\Http\Requests\StorePedidoRequest;
 use App\Http\Requests\UpdatePedidoRequest;
 use App\Http\Resources\PedidoResource;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 class PedidoController extends Controller
 {
     use AuthorizesRequests;
 
-    public function index()
+    public function index(Request $request)
     {
-        $this->authorize('Ver pedidos', Pedido::class);
-        return new PedidoCollection(Pedido::all());
+        // Admin y Trabajador: todos los pedidos (permiso "Ver pedidos")
+        if ($request->user()->can('Ver pedidos')) {
+            return new PedidoCollection(Pedido::all());
+        }
+
+        // Cliente: la política exige "Ver mis pedidos" y solo ve los suyos
+        $this->authorize('viewAny', Pedido::class);
+
+        $pedidos = Pedido::whereHas('cliente', function ($q) use ($request) {
+            $q->where('user_id', $request->user()->id);
+        })->get();
+
+        return new PedidoCollection($pedidos);
     }
 
-    public function show(Pedido $pedido)
+    public function show(Request $request, Pedido $pedido)
     {
-        $this->authorize('Ver pedidos', $pedido);
+        // Admin y Trabajador: cualquier pedido; Cliente: solo si es suyo (PedidoPolicy::view)
+        if (! $request->user()->can('Ver pedidos')) {
+            $this->authorize('view', $pedido);
+        }
+
         $pedido = $pedido->load('cliente', 'detalles', 'pagos');
         return new PedidoResource($pedido);
     }

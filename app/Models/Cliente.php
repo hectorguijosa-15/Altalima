@@ -13,15 +13,19 @@ class Cliente extends Model
     protected $primaryKey = 'id_cliente';
 
     protected $fillable = [
+        'user_id',
         'nombre',
         'telefono',
         'direccion',
     ];
 
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
     public function pedidos()
     {
         return $this->hasMany(Pedido::class, 'id_cliente');
     }
-
-
 }

@@ -28,7 +28,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([RolSeeder::class]);
 
-       User::factory()->create([
+        User::factory()->create([
             'name' => 'Fernando Marin Perez',
             'email' => 'marf9406@gmail.com',
         ])->assignRole('Administrador');
@@ -36,18 +36,26 @@ class DatabaseSeeder extends Seeder
         User::factory()->create([
             'name' => 'Hector Guijosa',
             'email' => 'h406@gmail.com',
-        ])->assignRole('Trabajador');  
+        ])->assignRole('Trabajador');
 
-       
-
-        User::factory(30)->create()->each(function ($user) {
+        $usuariosCliente = User::factory(30)->create()->each(function ($user) {
             $user->assignRole('Cliente');
         });
-        Cliente::factory(10)->create();
+
+        // Cada cliente queda ligado a un usuario con rol Cliente
+        $clientes = Cliente::factory(10)->create()->each(function ($cliente, $i) use ($usuariosCliente) {
+            $cliente->update(['user_id' => $usuariosCliente[$i]->id]);
+        });
+
         Proovedor::factory(10)->create();
         Producto::factory(10)->create();
         Material::factory(10)->create();
-        Pedido::factory(10)->create();
+
+        // Los pedidos se reparten entre esos clientes (que sí tienen usuario)
+        Pedido::factory(10)->state(fn () => [
+            'id_cliente' => $clientes->random()->id_cliente,
+        ])->create();
+
         Compra::factory(10)->create();
         DetallePedido::factory(20)->create();
         DetalleCompra::factory(20)->create();
