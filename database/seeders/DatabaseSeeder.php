@@ -34,7 +34,7 @@ class DatabaseSeeder extends Seeder
         ])->assignRole('Administrador');
 
         User::factory()->create([
-            'name' => 'Herector',
+            'name' => 'Hector Guijosa',
             'email' => 'h406@gmail.com',
         ])->assignRole('Trabajador');  
 
