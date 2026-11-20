@@ -13,6 +13,7 @@ use App\Models\DetalleCompra;
 use App\Models\Pago;
 use App\Models\MovimientoInventario;
 use App\Models\User;
+
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -25,13 +26,23 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call([RolSeeder::class]);
+
+       User::factory()->create([
+            'name' => 'Fernando Marin Perez',
+            'email' => 'marf9406@gmail.com',
+        ])->assignRole('Administrador');
 
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
-        User::factory(10)->create();
+            'name' => 'Herector',
+            'email' => 'h406@gmail.com',
+        ])->assignRole('Trabajador');  
 
+       
+
+        User::factory(30)->create()->each(function ($user) {
+            $user->assignRole('Cliente');
+        });
         Cliente::factory(10)->create();
         Proovedor::factory(10)->create();
         Producto::factory(10)->create();
