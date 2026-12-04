@@ -10,11 +10,103 @@ use App\Http\Requests\StoreDetalleCompraRequest;
 use App\Http\Requests\UpdateDetalleCompraRequest;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Symfony\Component\HttpFoundation\Response;
+use OpenApi\Attributes as OA;
 
 class DetalleCompraController extends Controller
 {
     use AuthorizesRequests;
-
+     #[OA\Get(
+        path: "/api/detalle-compras",
+        summary: "Consultar todos los registros - Detalles de compra",
+        tags: ["Detalles de compra"],
+        security: [["sanctum" => []]],
+        responses: [
+            new OA\Response(response: 200, description: "Operación exitosa"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado")
+        ]
+    )]
+    #[OA\Post(
+        path: "/api/detalle-compras",
+        summary: "Registrar un nuevo registro - Detalles de compra",
+        tags: ["Detalles de compra"],
+        security: [["sanctum" => []]],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                type: "object",
+                required: ["id_compra", "id_material", "cantidad", "costo_unitario"],
+                properties: [
+                    new OA\Property(property: "id_compra", type: "integer", description: "Debe existir en compras."),
+                    new OA\Property(property: "id_material", type: "integer", description: "Debe existir en materials."),
+                    new OA\Property(property: "cantidad", type: "number", minimum: 0.01),
+                    new OA\Property(property: "costo_unitario", type: "number", minimum: 0)
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 201, description: "Registro creado"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado"),
+            new OA\Response(response: 422, description: "Datos inválidos")
+        ]
+    )]
+    #[OA\Put(
+        path: "/api/detalle-compras/{detalleCompra}",
+        summary: "Actualizar un registro - Detalles de compra",
+        tags: ["Detalles de compra"],
+        security: [["sanctum" => []]],
+        parameters: [
+            new OA\Parameter(
+                name: "detalleCompra",
+                in: "path",
+                required: true,
+                description: "Identificador del registro",
+                schema: new OA\Schema(type: "integer", example: 1)
+            )
+        ],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                type: "object",
+                required: ["id_compra", "id_material", "cantidad", "costo_unitario"],
+                properties: [
+                    new OA\Property(property: "id_compra", type: "integer", description: "Debe existir en compras."),
+                    new OA\Property(property: "id_material", type: "integer", description: "Debe existir en materials."),
+                    new OA\Property(property: "cantidad", type: "number", minimum: 0.01),
+                    new OA\Property(property: "costo_unitario", type: "number", minimum: 0)
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 200, description: "Operación exitosa"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado"),
+            new OA\Response(response: 404, description: "Registro no encontrado"),
+            new OA\Response(response: 422, description: "Datos inválidos")
+        ]
+    )]
+    #[OA\Delete(
+        path: "/api/detalle-compras/{detalleCompra}",
+        summary: "Eliminar un registro - Detalles de compra",
+        tags: ["Detalles de compra"],
+        security: [["sanctum" => []]],
+        parameters: [
+            new OA\Parameter(
+                name: "detalleCompra",
+                in:"path",
+                required: true,
+                description: "Identificador del registro",
+                schema : new OA\Schema(type : "integer", example : 1)
+            )
+        ],
+        responses : [
+            new OA\Response(response : 204, description : "Registro eliminado"),
+            new OA\Response(response : 401, description : "No autenticado"),
+            new OA\Response(response : 403, description : "Acceso denegado"),
+            new OA\Response(response : 404, description : "Registro no encontrado")
+        ]
+    )]
     public function index()
     {
         $this->authorize('Ver compras', DetalleCompra::class);

@@ -1,5 +1,8 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
+
 use App\Http\Controllers\Api\ClienteController;
 use App\Http\Controllers\Api\CompraController;
 use App\Http\Controllers\Api\DetalleCompraController;
@@ -11,11 +14,14 @@ use App\Http\Controllers\Api\PagoController;
 use App\Http\Controllers\Api\PedidoController;
 use App\Http\Controllers\Api\ProductoController;
 use App\Http\Controllers\Api\ProovedorController;
-use Illuminate\Support\Facades\Route;
+
 
 // Ruta pública: única que no requiere token (máx. 5 intentos por minuto)
 Route::post('login', [LoginController::class, 'store'])->middleware('throttle:5,1');
 
+Route::options('{all:.*}', function (){
+    return response()->json([],200);
+});
 // Rutas protegidas con Sanctum: sin token => 401
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('logout', [LoginController::class, 'destroy']);

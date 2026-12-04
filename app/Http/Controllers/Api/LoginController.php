@@ -7,13 +7,26 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Symfony\Component\HttpFoundation\Response;
+use OpenApi\Attributes as OA;
 
 class LoginController extends Controller
 {
-    /**
-     * Inicia sesión y devuelve un token de Sanctum.
-     * POST /api/login  { "correo": "...", "contraseña": "..." }
-     */
+    #[OA\Post(
+        path: "/api/login",
+        summary: "Iniciar sesión",
+        tags: ["Autenticación"],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\MediaType(
+                mediaType: "application/json",
+                schema: new OA\Schema(ref: "#/components/schemas/User")
+            )
+        ),
+        responses: [
+            new OA\Response(response: 200, description: "Inicio de sesión exitoso"),
+            new OA\Response(response: 401, description: "Credenciales inválidas")
+        ]
+)]
     public function store(Request $request)
     {
         $request->validate([
@@ -39,15 +52,22 @@ class LoginController extends Controller
             ],
         ], Response::HTTP_OK);
     }
-
-    /**
-     * Cierra sesión: revoca el token con el que se hizo la petición.
-     * POST /api/logout  (requiere Bearer token)
-     */
+    #[OA\Post(
+        path: "/api/logout",
+        summary: "Cerrar sesión",
+        tags: ["Autenticación"],
+        security: [["sanctum" => []]],
+        responses: [
+            new OA\Response(response: 200, description: "Sesión cerrada"),
+            new OA\Response(response: 401, description: "Usuario no autenticado")
+        ]
+    )]
     public function destroy(Request $request)
     {
         $request->user()->currentAccessToken()->delete();
 
-        return response()->json(['message' => 'Sesión cerrada'], Response::HTTP_OK);
+        return response()->json([
+            'message' => 'Sesión cerrada'
+        ], Response::HTTP_OK);
     }
 }

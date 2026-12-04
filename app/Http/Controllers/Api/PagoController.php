@@ -10,11 +10,105 @@ use App\Http\Resources\PagoCollection;
 use App\Http\Resources\PagoResource;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Symfony\Component\HttpFoundation\Response;
-
+use OpenApi\Attributes as OA;
 class PagoController extends Controller
 {
     use AuthorizesRequests;
 
+    #[OA\Get(
+        path: "/api/pagos",
+        summary: "Obtener todos los pagos",
+        tags: ["Pagos"],
+        security: [["sanctum" => []]],
+        responses: [
+            new OA\Response(response: 200, description: "Consulta exitosa"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado")
+        ]
+    )]
+    #[OA\Post(
+        path: "/api/pagos",
+        summary: "Registrar un nuevo registro - Pagos",
+        tags: ["Pagos"],
+        security: [["sanctum" => []]],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                type: "object",
+                required: ["id_pedido", "fecha_pago", "monto", "metodo_pago", "estado"],
+                properties: [
+                    new OA\Property(property: "id_pedido", type: "integer", description: "Debe existir en pedidos."),
+                    new OA\Property(property: "fecha_pago", type: "string", format: "date", example: "2026-12-03"),
+                    new OA\Property(property: "monto", type: "number", minimum: 0),
+                    new OA\Property(property: "metodo_pago", type: "string", enum: ["efectivo", "tarjeta", "transferencia"]),
+                    new OA\Property(property: "estado", type: "string", enum: ["pendiente", "pagado"])
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 201, description: "Registro creado"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado"),
+            new OA\Response(response: 422, description: "Datos inválidos")
+        ]
+    )]
+     #[OA\Put(
+        path: "/api/pagos/{pago}",
+        summary: "Actualizar un registro - Pagos",
+        tags: ["Pagos"],
+        security: [["sanctum" => []]],
+        parameters: [
+            new OA\Parameter(
+                name: "pago",
+                in: "path",
+                required: true,
+                description: "Identificador del registro",
+                schema: new OA\Schema(type: "integer", example: 1)
+            )
+        ],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                type: "object",
+                required: ["id_pedido", "fecha_pago", "monto", "metodo_pago", "estado"],
+                properties: [
+                    new OA\Property(property: "id_pedido", type: "integer", description: "Debe existir en pedidos."),
+                    new OA\Property(property: "fecha_pago", type: "string", format: "date", example: "2026-12-03"),
+                    new OA\Property(property: "monto", type: "number", minimum: 0),
+                    new OA\Property(property: "metodo_pago", type: "string", enum: ["efectivo", "tarjeta", "transferencia"]),
+                    new OA\Property(property: "estado", type: "string", enum: ["pendiente", "pagado"])
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 200, description: "Operación exitosa"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado"),
+            new OA\Response(response: 404, description: "Registro no encontrado"),
+            new OA\Response(response: 422, description: "Datos inválidos")
+        ]
+    )]
+    #[OA\Delete(
+        path: "/api/pagos/{pago}",
+        summary: "Eliminar un registro - Pagos",
+        tags: ["Pagos"],
+        security: [["sanctum" => []]],
+        parameters: [
+            new OA\Parameter(
+                name: "pago",
+                in: "path",
+                required: true,
+                description: "Identificador del registro",
+                schema: new OA\Schema(type: "integer", example: 1)
+            )
+        ],
+        responses: [
+            new OA\Response(response: 204, description: "Registro eliminado"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado"),
+            new OA\Response(response: 404, description: "Registro no encontrado")
+        ]
+    )]
     public function index()
     {
         $this->authorize('Ver pagos', Pago::class);

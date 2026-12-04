@@ -1,0 +1,2254 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "My Application API",
+        "description": "Altalima API",
+        "contact": {
+            "name": "Proyecto Altalima",
+            "url": "https://example.com/support",
+            "email": "support@example.com"
+        },
+        "license": {
+            "name": "Apache 2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0.html"
+        },
+        "version": "1.0.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8000",
+            "description": "Local development server"
+        },
+        {
+            "url": "https://api.altalima.com",
+            "description": "Production server"
+        }
+    ],
+    "paths": {
+        "/api/clientes": {
+            "get": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Obtener todos los clientes",
+                "operationId": "f8eafbc2e9500413091c7f84a4470b84",
+                "responses": {
+                    "200": {
+                        "description": "Consulta exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Registrar un nuevo registro - Clientes",
+                "operationId": "4caabb19ca72354bcaaebd8431d85adf",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "maxLength": 255
+                                    },
+                                    "telefono": {
+                                        "type": "string",
+                                        "maxLength": 255
+                                    },
+                                    "direccion": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "nombre",
+                                    "telefono",
+                                    "direccion"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Registro creado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "422": {
+                        "description": "Datos inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/clientes/{cliente}": {
+            "put": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Actualizar un registro - Clientes",
+                "operationId": "1b6fd9637021d1c2ded43ba51ee1bd8d",
+                "parameters": [
+                    {
+                        "name": "cliente",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "maxLength": 255
+                                    },
+                                    "telefono": {
+                                        "type": "string",
+                                        "maxLength": 255
+                                    },
+                                    "direccion": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "nombre",
+                                    "telefono",
+                                    "direccion"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Operación exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    },
+                    "422": {
+                        "description": "Datos inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Eliminar un registro - Clientes",
+                "operationId": "c203c823d190bedb51780fc6ffb4f427",
+                "parameters": [
+                    {
+                        "name": "cliente",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Registro eliminado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/compras": {
+            "get": {
+                "tags": [
+                    "Compras"
+                ],
+                "summary": "Obtener todas las compras",
+                "operationId": "aec9e7fb057675eed94ae46fbd5141d2",
+                "responses": {
+                    "200": {
+                        "description": "Consulta exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Compras"
+                ],
+                "summary": "Registrar un nuevo registro - Compras",
+                "operationId": "e2a0139b633bf99d3dca046ae6a4cd3c",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "id_proovedor": {
+                                        "type": "integer",
+                                        "description": "Debe existir en proovedors."
+                                    },
+                                    "fecha_compra": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2026-12-03"
+                                    },
+                                    "total_compra": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    },
+                                    "estado_pago": {
+                                        "type": "string",
+                                        "enum": [
+                                            "pendiente",
+                                            "pagado"
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "id_proovedor",
+                                    "fecha_compra",
+                                    "total_compra",
+                                    "estado_pago"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Registro creado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "422": {
+                        "description": "Datos inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/compras/{compra}": {
+            "put": {
+                "tags": [
+                    "Compras"
+                ],
+                "summary": "Actualizar un registro - Compras",
+                "operationId": "911eff420b1c6f533ea7348d6029f06a",
+                "parameters": [
+                    {
+                        "name": "compra",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "id_proovedor": {
+                                        "type": "integer",
+                                        "description": "Debe existir en proovedors."
+                                    },
+                                    "fecha_compra": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2026-12-03"
+                                    },
+                                    "total_compra": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    },
+                                    "estado_pago": {
+                                        "type": "string",
+                                        "enum": [
+                                            "pendiente",
+                                            "pagado"
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "id_proovedor",
+                                    "fecha_compra",
+                                    "total_compra",
+                                    "estado_pago"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Operación exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    },
+                    "422": {
+                        "description": "Datos inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Compras"
+                ],
+                "summary": "Eliminar un registro - Compras",
+                "operationId": "7c5915f0c2805070c4de0d4cb844ca55",
+                "parameters": [
+                    {
+                        "name": "compra",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Registro eliminado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/detalle-compras": {
+            "get": {
+                "tags": [
+                    "Detalles de compra"
+                ],
+                "summary": "Consultar todos los registros - Detalles de compra",
+                "operationId": "e38a6425988f37aa0354857fa98f4926",
+                "responses": {
+                    "200": {
+                        "description": "Operación exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Detalles de compra"
+                ],
+                "summary": "Registrar un nuevo registro - Detalles de compra",
+                "operationId": "709dfa7fc9336ce7291f5626da7b7420",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "id_compra": {
+                                        "type": "integer",
+                                        "description": "Debe existir en compras."
+                                    },
+                                    "id_material": {
+                                        "type": "integer",
+                                        "description": "Debe existir en materials."
+                                    },
+                                    "cantidad": {
+                                        "type": "number",
+                                        "minimum": 0.01
+                                    },
+                                    "costo_unitario": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    }
+                                },
+                                "required": [
+                                    "id_compra",
+                                    "id_material",
+                                    "cantidad",
+                                    "costo_unitario"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Registro creado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "422": {
+                        "description": "Datos inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/detalle-compras/{detalleCompra}": {
+            "put": {
+                "tags": [
+                    "Detalles de compra"
+                ],
+                "summary": "Actualizar un registro - Detalles de compra",
+                "operationId": "5b1ca2a5660c496b171d3681a57f6b72",
+                "parameters": [
+                    {
+                        "name": "detalleCompra",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "id_compra": {
+                                        "type": "integer",
+                                        "description": "Debe existir en compras."
+                                    },
+                                    "id_material": {
+                                        "type": "integer",
+                                        "description": "Debe existir en materials."
+                                    },
+                                    "cantidad": {
+                                        "type": "number",
+                                        "minimum": 0.01
+                                    },
+                                    "costo_unitario": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    }
+                                },
+                                "required": [
+                                    "id_compra",
+                                    "id_material",
+                                    "cantidad",
+                                    "costo_unitario"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Operación exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    },
+                    "422": {
+                        "description": "Datos inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Detalles de compra"
+                ],
+                "summary": "Eliminar un registro - Detalles de compra",
+                "operationId": "46176e3634caabb3605cc959de1cb065",
+                "parameters": [
+                    {
+                        "name": "detalleCompra",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Registro eliminado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/detalle-pedidos": {
+            "get": {
+                "tags": [
+                    "Detalles de pedido"
+                ],
+                "summary": "Consultar todos los registros - Detalles de pedido",
+                "operationId": "ab36f816bcc7938c9a5ecebaf3252e7a",
+                "responses": {
+                    "200": {
+                        "description": "Operación exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Detalles de pedido"
+                ],
+                "summary": "Registrar un nuevo registro - Detalles de pedido",
+                "operationId": "976298a96403975d736f8a58c4d145d8",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "id_pedido": {
+                                        "type": "integer",
+                                        "description": "Debe existir en pedidos."
+                                    },
+                                    "id_producto": {
+                                        "type": "integer",
+                                        "description": "Debe existir en productos."
+                                    },
+                                    "cantidad": {
+                                        "type": "number",
+                                        "minimum": 0.01
+                                    },
+                                    "precio_unitario": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    }
+                                },
+                                "required": [
+                                    "id_pedido",
+                                    "id_producto",
+                                    "cantidad",
+                                    "precio_unitario"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Registro creado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "422": {
+                        "description": "Datos inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/detalle-pedidos/{detallePedido}": {
+            "put": {
+                "tags": [
+                    "Detalles de pedido"
+                ],
+                "summary": "Actualizar un registro - Detalles de pedido",
+                "operationId": "d71dcc9149229a5f9f9d742abb3897f7",
+                "parameters": [
+                    {
+                        "name": "detallePedido",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "id_pedido": {
+                                        "type": "integer",
+                                        "description": "Debe existir en pedidos."
+                                    },
+                                    "id_producto": {
+                                        "type": "integer",
+                                        "description": "Debe existir en productos."
+                                    },
+                                    "cantidad": {
+                                        "type": "number",
+                                        "minimum": 0.01
+                                    },
+                                    "precio_unitario": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    }
+                                },
+                                "required": [
+                                    "id_pedido",
+                                    "id_producto",
+                                    "cantidad",
+                                    "precio_unitario"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Operación exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    },
+                    "422": {
+                        "description": "Datos inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Detalles de pedido"
+                ],
+                "summary": "Eliminar un registro - Detalles de pedido",
+                "operationId": "2a41617baaf4e5265a72c7bac830fdbf",
+                "parameters": [
+                    {
+                        "name": "detallePedido",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Registro eliminado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/login": {
+            "post": {
+                "tags": [
+                    "Autenticación"
+                ],
+                "summary": "Iniciar sesión",
+                "operationId": "7fe7085e1df995c6c2ee884a80eb30d6",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/User"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Inicio de sesión exitoso"
+                    },
+                    "401": {
+                        "description": "Credenciales inválidas"
+                    }
+                }
+            }
+        },
+        "/api/logout": {
+            "post": {
+                "tags": [
+                    "Autenticación"
+                ],
+                "summary": "Cerrar sesión",
+                "operationId": "f7c1dc3ae7d23a9404250227af4dae78",
+                "responses": {
+                    "200": {
+                        "description": "Sesión cerrada"
+                    },
+                    "401": {
+                        "description": "Usuario no autenticado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/materiales": {
+            "get": {
+                "tags": [
+                    "Materiales"
+                ],
+                "summary": "Obtener todos los materiales",
+                "operationId": "097f5fbff088cad380bd01cd408c8cb6",
+                "responses": {
+                    "200": {
+                        "description": "Consulta exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Materiales"
+                ],
+                "summary": "Registrar un nuevo registro - Materiales",
+                "operationId": "6ca27af4cf26796200cb586572f76634",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "maxLength": 255
+                                    },
+                                    "unidad_medida": {
+                                        "type": "string",
+                                        "maxLength": 255
+                                    },
+                                    "stock_actual": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    },
+                                    "stock_minimo": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    },
+                                    "costo_unitario": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    }
+                                },
+                                "required": [
+                                    "nombre",
+                                    "unidad_medida",
+                                    "stock_actual",
+                                    "stock_minimo",
+                                    "costo_unitario"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Registro creado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "422": {
+                        "description": "Datos inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/materiales/{material}": {
+            "put": {
+                "tags": [
+                    "Materiales"
+                ],
+                "summary": "Actualizar un registro - Materiales",
+                "operationId": "f0a2c994cf6c0440c57cec7383ec528a",
+                "parameters": [
+                    {
+                        "name": "material",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "maxLength": 255
+                                    },
+                                    "unidad_medida": {
+                                        "type": "string",
+                                        "maxLength": 255
+                                    },
+                                    "stock_actual": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    },
+                                    "stock_minimo": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    },
+                                    "costo_unitario": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    }
+                                },
+                                "required": [
+                                    "nombre",
+                                    "unidad_medida",
+                                    "stock_actual",
+                                    "stock_minimo",
+                                    "costo_unitario"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Operación exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    },
+                    "422": {
+                        "description": "Datos inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Materiales"
+                ],
+                "summary": "Eliminar un registro - Materiales",
+                "operationId": "b01d3d878c033d3643d4beaebf2555fe",
+                "parameters": [
+                    {
+                        "name": "material",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Registro eliminado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/movimientos-inventario": {
+            "get": {
+                "tags": [
+                    "Movimientos de Inventario"
+                ],
+                "summary": "Obtener todos los movimientos de inventario",
+                "operationId": "ac32ba7ee210a8f1c3e807eaa952b982",
+                "responses": {
+                    "200": {
+                        "description": "Consulta exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/movimientos": {
+            "post": {
+                "tags": [
+                    "Movimientos de Inventario"
+                ],
+                "summary": "Registrar un nuevo registro - Movimientos de Inventario",
+                "operationId": "18fecab26c89c84acfb7c73f454972d8",
+                "requestBody": {
+                    "description": "Debe proporcionar un producto o un material existente (al menos uno no nulo).",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "id_producto": {
+                                        "type": "integer",
+                                        "description": "Debe existir en productos.",
+                                        "nullable": true
+                                    },
+                                    "id_material": {
+                                        "type": "integer",
+                                        "description": "Debe existir en materials.",
+                                        "nullable": true
+                                    },
+                                    "tipo_movimiento": {
+                                        "type": "string",
+                                        "enum": [
+                                            "entrada",
+                                            "salida"
+                                        ]
+                                    },
+                                    "cantidad": {
+                                        "type": "number",
+                                        "minimum": 0.01
+                                    },
+                                    "fecha_movimiento": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2026-12-03"
+                                    },
+                                    "motivo": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "tipo_movimiento",
+                                    "cantidad",
+                                    "fecha_movimiento",
+                                    "motivo"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Registro creado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "422": {
+                        "description": "Datos inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/movimientos/{movimiento}": {
+            "put": {
+                "tags": [
+                    "Movimientos de Inventario"
+                ],
+                "summary": "Actualizar un registro - Movimientos de Inventario",
+                "operationId": "b905fafefb130b873629cbbc1b9526aa",
+                "parameters": [
+                    {
+                        "name": "movimiento",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "description": "Debe proporcionar un producto o un material existente (al menos uno no nulo).",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "id_producto": {
+                                        "type": "integer",
+                                        "description": "Debe existir en productos.",
+                                        "nullable": true
+                                    },
+                                    "id_material": {
+                                        "type": "integer",
+                                        "description": "Debe existir en materials.",
+                                        "nullable": true
+                                    },
+                                    "tipo_movimiento": {
+                                        "type": "string",
+                                        "enum": [
+                                            "entrada",
+                                            "salida"
+                                        ]
+                                    },
+                                    "cantidad": {
+                                        "type": "number",
+                                        "minimum": 0.01
+                                    },
+                                    "fecha_movimiento": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2026-12-03"
+                                    },
+                                    "motivo": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "tipo_movimiento",
+                                    "cantidad",
+                                    "fecha_movimiento",
+                                    "motivo"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Operación exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    },
+                    "422": {
+                        "description": "Datos inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Movimientos de Inventario"
+                ],
+                "summary": "Eliminar un registro - Movimientos de Inventario",
+                "operationId": "74fe77d0a8f1648eed73a3edced4f8d0",
+                "parameters": [
+                    {
+                        "name": "movimiento",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Registro eliminado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/pagos": {
+            "get": {
+                "tags": [
+                    "Pagos"
+                ],
+                "summary": "Obtener todos los pagos",
+                "operationId": "c7ad1fa4d08ca21307e22559c4f3c415",
+                "responses": {
+                    "200": {
+                        "description": "Consulta exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Pagos"
+                ],
+                "summary": "Registrar un nuevo registro - Pagos",
+                "operationId": "2f569633e74dc822c739396bea0ab450",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "id_pedido": {
+                                        "type": "integer",
+                                        "description": "Debe existir en pedidos."
+                                    },
+                                    "fecha_pago": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2026-12-03"
+                                    },
+                                    "monto": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    },
+                                    "metodo_pago": {
+                                        "type": "string",
+                                        "enum": [
+                                            "efectivo",
+                                            "tarjeta",
+                                            "transferencia"
+                                        ]
+                                    },
+                                    "estado": {
+                                        "type": "string",
+                                        "enum": [
+                                            "pendiente",
+                                            "pagado"
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "id_pedido",
+                                    "fecha_pago",
+                                    "monto",
+                                    "metodo_pago",
+                                    "estado"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Registro creado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "422": {
+                        "description": "Datos inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/pagos/{pago}": {
+            "put": {
+                "tags": [
+                    "Pagos"
+                ],
+                "summary": "Actualizar un registro - Pagos",
+                "operationId": "ce6d100e37400a71f5dbf7ff2df04d8e",
+                "parameters": [
+                    {
+                        "name": "pago",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "id_pedido": {
+                                        "type": "integer",
+                                        "description": "Debe existir en pedidos."
+                                    },
+                                    "fecha_pago": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2026-12-03"
+                                    },
+                                    "monto": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    },
+                                    "metodo_pago": {
+                                        "type": "string",
+                                        "enum": [
+                                            "efectivo",
+                                            "tarjeta",
+                                            "transferencia"
+                                        ]
+                                    },
+                                    "estado": {
+                                        "type": "string",
+                                        "enum": [
+                                            "pendiente",
+                                            "pagado"
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "id_pedido",
+                                    "fecha_pago",
+                                    "monto",
+                                    "metodo_pago",
+                                    "estado"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Operación exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    },
+                    "422": {
+                        "description": "Datos inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Pagos"
+                ],
+                "summary": "Eliminar un registro - Pagos",
+                "operationId": "450ccae56eb85f6b14b84a6d3252f49b",
+                "parameters": [
+                    {
+                        "name": "pago",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Registro eliminado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/pedidos": {
+            "get": {
+                "tags": [
+                    "Pedidos"
+                ],
+                "summary": "Obtener todos los pedidos",
+                "operationId": "e848822b988b4e4cf96af0f71f29581c",
+                "responses": {
+                    "200": {
+                        "description": "Consulta exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Pedidos"
+                ],
+                "summary": "Registrar un nuevo registro - Pedidos",
+                "operationId": "85362254bb7e179297edc228cac48228",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "id_cliente": {
+                                        "type": "integer",
+                                        "description": "Debe existir en clientes."
+                                    },
+                                    "fecha_pedido": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2026-12-03"
+                                    },
+                                    "fecha_entrega": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "description": "Debe ser igual o posterior a fecha_pedido.",
+                                        "example": "2026-12-03"
+                                    },
+                                    "estado": {
+                                        "type": "string",
+                                        "enum": [
+                                            "pendiente",
+                                            "en_proceso",
+                                            "completado"
+                                        ]
+                                    },
+                                    "total_pedido": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    }
+                                },
+                                "required": [
+                                    "id_cliente",
+                                    "fecha_pedido",
+                                    "fecha_entrega",
+                                    "estado",
+                                    "total_pedido"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Registro creado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "422": {
+                        "description": "Datos inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/pedidos/{pedido}": {
+            "put": {
+                "tags": [
+                    "Pedidos"
+                ],
+                "summary": "Actualizar un registro - Pedidos",
+                "operationId": "aab20ce902897a36be3ba42462c1fec8",
+                "parameters": [
+                    {
+                        "name": "pedido",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "id_cliente": {
+                                        "type": "integer",
+                                        "description": "Debe existir en clientes."
+                                    },
+                                    "fecha_pedido": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "example": "2026-12-03"
+                                    },
+                                    "fecha_entrega": {
+                                        "type": "string",
+                                        "format": "date",
+                                        "description": "Debe ser igual o posterior a fecha_pedido.",
+                                        "example": "2026-12-03"
+                                    },
+                                    "estado": {
+                                        "type": "string",
+                                        "enum": [
+                                            "pendiente",
+                                            "en_proceso",
+                                            "completado"
+                                        ]
+                                    },
+                                    "total_pedido": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    }
+                                },
+                                "required": [
+                                    "id_cliente",
+                                    "fecha_pedido",
+                                    "fecha_entrega",
+                                    "estado",
+                                    "total_pedido"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Operación exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    },
+                    "422": {
+                        "description": "Datos inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Pedidos"
+                ],
+                "summary": "Eliminar un registro - Pedidos",
+                "operationId": "805d014cbac3310a767e2f0bb58734e2",
+                "parameters": [
+                    {
+                        "name": "pedido",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Registro eliminado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/productos": {
+            "get": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Obtener todos los productos",
+                "operationId": "70a301af8ea04ce2f2596a58758632cd",
+                "responses": {
+                    "200": {
+                        "description": "Consulta exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Registrar un nuevo registro - Productos",
+                "operationId": "c2a37afc47c307538444654fd7ca0030",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "maxLength": 255
+                                    },
+                                    "modelo": {
+                                        "type": "string",
+                                        "maxLength": 255
+                                    },
+                                    "medidas": {
+                                        "type": "string",
+                                        "maxLength": 255
+                                    },
+                                    "descripcion": {
+                                        "type": "string"
+                                    },
+                                    "precio_venta": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    },
+                                    "stock_actual": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    },
+                                    "stock_minimo": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    }
+                                },
+                                "required": [
+                                    "nombre",
+                                    "modelo",
+                                    "medidas",
+                                    "descripcion",
+                                    "precio_venta",
+                                    "stock_actual",
+                                    "stock_minimo"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Registro creado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "422": {
+                        "description": "Datos inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/productos/{producto}": {
+            "put": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Actualizar un registro - Productos",
+                "operationId": "7f00a65a2c0ca9ad5ec72a3a853535b0",
+                "parameters": [
+                    {
+                        "name": "producto",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "maxLength": 255
+                                    },
+                                    "modelo": {
+                                        "type": "string",
+                                        "maxLength": 255
+                                    },
+                                    "medidas": {
+                                        "type": "string",
+                                        "maxLength": 255
+                                    },
+                                    "descripcion": {
+                                        "type": "string"
+                                    },
+                                    "precio_venta": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    },
+                                    "stock_actual": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    },
+                                    "stock_minimo": {
+                                        "type": "number",
+                                        "minimum": 0
+                                    }
+                                },
+                                "required": [
+                                    "nombre",
+                                    "modelo",
+                                    "medidas",
+                                    "descripcion",
+                                    "precio_venta",
+                                    "stock_actual",
+                                    "stock_minimo"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Operación exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    },
+                    "422": {
+                        "description": "Datos inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Eliminar un registro - Productos",
+                "operationId": "8b8b0b1b6fa9f3382050f2c0cce7d84d",
+                "parameters": [
+                    {
+                        "name": "producto",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Registro eliminado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/proovedores": {
+            "get": {
+                "tags": [
+                    "Proveedores"
+                ],
+                "summary": "Obtener todos los proveedores",
+                "operationId": "acd7b31d475a59c90dd71b683baba113",
+                "responses": {
+                    "200": {
+                        "description": "Consulta exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "Proveedores"
+                ],
+                "summary": "Registrar un nuevo registro - Proveedores",
+                "operationId": "4ab3519a074f986b6d61069d372125db",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "maxLength": 255
+                                    },
+                                    "telefono": {
+                                        "type": "string",
+                                        "maxLength": 255
+                                    },
+                                    "direccion": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "nombre",
+                                    "telefono",
+                                    "direccion"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Registro creado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "422": {
+                        "description": "Datos inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/proovedores/{proovedor}": {
+            "put": {
+                "tags": [
+                    "Proveedores"
+                ],
+                "summary": "Actualizar un registro - Proveedores",
+                "operationId": "27d5d3c792d7a2606498a3704bb68ec5",
+                "parameters": [
+                    {
+                        "name": "proovedor",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "nombre": {
+                                        "type": "string",
+                                        "maxLength": 255
+                                    },
+                                    "telefono": {
+                                        "type": "string",
+                                        "maxLength": 255
+                                    },
+                                    "direccion": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "nombre",
+                                    "telefono",
+                                    "direccion"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Operación exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    },
+                    "422": {
+                        "description": "Datos inválidos"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "Proveedores"
+                ],
+                "summary": "Eliminar un registro - Proveedores",
+                "operationId": "6df17f5cd9c0fb62b6155ef354fb7b4c",
+                "parameters": [
+                    {
+                        "name": "proovedor",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "Registro eliminado"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "User": {
+                "type": "object",
+                "properties": {
+                    "correo": {
+                        "type": "string",
+                        "format": "email",
+                        "description": "Correo electrónico del usuario"
+                    },
+                    "contraseña": {
+                        "type": "string",
+                        "format": "password",
+                        "description": "Contraseña del usuario"
+                    }
+                }
+            }
+        },
+        "securitySchemes": {
+            "sanctum": {
+                "type": "http",
+                "name": "Authorization",
+                "in": "header",
+                "scheme": "bearer",
+                "bearerFormat": "token"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Clientes",
+            "description": "Clientes"
+        },
+        {
+            "name": "Compras",
+            "description": "Compras"
+        },
+        {
+            "name": "Detalles de compra",
+            "description": "Detalles de compra"
+        },
+        {
+            "name": "Detalles de pedido",
+            "description": "Detalles de pedido"
+        },
+        {
+            "name": "Autenticación",
+            "description": "Autenticación"
+        },
+        {
+            "name": "Materiales",
+            "description": "Materiales"
+        },
+        {
+            "name": "Movimientos de Inventario",
+            "description": "Movimientos de Inventario"
+        },
+        {
+            "name": "Pagos",
+            "description": "Pagos"
+        },
+        {
+            "name": "Pedidos",
+            "description": "Pedidos"
+        },
+        {
+            "name": "Productos",
+            "description": "Productos"
+        },
+        {
+            "name": "Proveedores",
+            "description": "Proveedores"
+        }
+    ]
+}

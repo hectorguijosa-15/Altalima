@@ -11,11 +11,100 @@ use App\Http\Requests\StoreProovedorRequest;
 use App\Http\Requests\UpdateProovedorRequest;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Symfony\Component\HttpFoundation\Response;
-
+use OpenApi\Attributes as OA;
 class ProovedorController extends Controller
 {
     use AuthorizesRequests;
-
+    #[OA\Get(
+    path: "/api/proovedores",
+    summary: "Obtener todos los proveedores",
+    tags: ["Proveedores"],
+    security: [["sanctum" => []]],
+    responses: [
+        new OA\Response(response: 200, description: "Consulta exitosa"),
+        new OA\Response(response: 401, description: "No autenticado"),
+        new OA\Response(response: 403, description: "Acceso denegado")
+    ]
+)]
+ #[OA\Post(
+        path: "/api/proovedores",
+        summary: "Registrar un nuevo registro - Proveedores",
+        tags: ["Proveedores"],
+        security: [["sanctum" => []]],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                type: "object",
+                required: ["nombre", "telefono", "direccion"],
+                properties: [
+                    new OA\Property(property: "nombre", type: "string", maxLength: 255),
+                    new OA\Property(property: "telefono", type: "string", maxLength: 255),
+                    new OA\Property(property: "direccion", type: "string")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 201, description: "Registro creado"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado"),
+            new OA\Response(response: 422, description: "Datos inválidos")
+        ]
+    )]
+    #[OA\Put(
+        path: "/api/proovedores/{proovedor}",
+        summary: "Actualizar un registro - Proveedores",
+        tags: ["Proveedores"],
+        security: [["sanctum" => []]],
+        parameters: [
+            new OA\Parameter(
+                name: "proovedor",
+                in: "path",
+                required: true,
+                description: "Identificador del registro",
+                schema: new OA\Schema(type: "integer", example: 1)
+            )
+        ],
+        requestBody: new OA\RequestBody(
+            required: true,
+            content: new OA\JsonContent(
+                type: "object",
+                required: ["nombre", "telefono", "direccion"],
+                properties: [
+                    new OA\Property(property: "nombre", type: "string", maxLength: 255),
+                    new OA\Property(property: "telefono", type: "string", maxLength: 255),
+                    new OA\Property(property: "direccion", type: "string")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 200, description: "Operación exitosa"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado"),
+            new OA\Response(response: 404, description: "Registro no encontrado"),
+            new OA\Response(response: 422, description: "Datos inválidos")
+        ]
+    )]
+    #[OA\Delete(
+        path: "/api/proovedores/{proovedor}",
+        summary: "Eliminar un registro - Proveedores",
+        tags: ["Proveedores"],
+        security: [["sanctum" => []]],
+        parameters: [
+            new OA\Parameter(
+                name: "proovedor",
+                in: "path",
+                required: true,
+                description: "Identificador del registro",
+                schema: new OA\Schema(type: "integer", example: 1)
+            )
+        ],
+        responses: [
+            new OA\Response(response: 204, description: "Registro eliminado"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado"),
+            new OA\Response(response: 404, description: "Registro no encontrado")
+        ]
+    )]
     public function index()
     {
         $this->authorize('Ver proveedores', Proovedor::class);
