@@ -30,7 +30,7 @@ use OpenApi\Attributes as OA;
     description: "Local development server"
 )]
 #[OA\Server(
-    url: "https://api.altalima.com",
+    url: "https://altalima.alwaysdata.net",
     description: "Production server"
 )]
 
