@@ -17,7 +17,7 @@ class MovimientoInventarioController extends Controller
     use AuthorizesRequests;
 
     #[OA\Get(
-        path: "/api/movimientos-inventario",
+        path: "/api/movimientos",
         summary: "Obtener todos los movimientos de inventario",
         tags: ["Movimientos de Inventario"],
         security: [["sanctum" => []]],

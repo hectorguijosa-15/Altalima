@@ -1080,13 +1080,13 @@
                 ]
             }
         },
-        "/api/movimientos-inventario": {
+        "/api/movimientos": {
             "get": {
                 "tags": [
                     "Movimientos de Inventario"
                 ],
                 "summary": "Obtener todos los movimientos de inventario",
-                "operationId": "ac32ba7ee210a8f1c3e807eaa952b982",
+                "operationId": "f77e5c6cbaa460c2706f3dbb0f9ba3e2",
                 "responses": {
                     "200": {
                         "description": "Consulta exitosa"
@@ -1103,9 +1103,7 @@
                         "sanctum": []
                     }
                 ]
-            }
-        },
-        "/api/movimientos": {
+            },
             "post": {
                 "tags": [
                     "Movimientos de Inventario"
