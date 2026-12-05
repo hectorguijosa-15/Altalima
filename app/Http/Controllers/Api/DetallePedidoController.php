@@ -35,12 +35,13 @@ class DetallePedidoController extends Controller
             required: true,
             content: new OA\JsonContent(
                 type: "object",
-                required: ["id_pedido", "id_producto", "cantidad", "precio_unitario"],
+                required: ["id_pedido", "id_producto", "cantidad", "precio_unitario","especificaciones"],
                 properties: [
                     new OA\Property(property: "id_pedido", type: "integer", description: "Debe existir en pedidos."),
                     new OA\Property(property: "id_producto", type: "integer", description: "Debe existir en productos."),
                     new OA\Property(property: "cantidad", type: "number", minimum: 0.01),
-                    new OA\Property(property: "precio_unitario", type: "number", minimum: 0)
+                    new OA\Property(property: "precio_unitario", type: "number", minimum: 0),
+                    new OA\Property(property: "especificaciones", type: "string", description: "Especificaciones del detalle del pedido.")
                 ]
             )
         ),
@@ -69,12 +70,13 @@ class DetallePedidoController extends Controller
         required: true,
         content: new OA\JsonContent(
             type: "object",
-            required: ["id_pedido", "id_producto", "cantidad", "precio_unitario"],
+            required: ["id_pedido", "id_producto", "cantidad", "precio_unitario","especificaciones"],
             properties: [
                 new OA\Property(property: "id_pedido", type: "integer", description: "Debe existir en pedidos."),
                 new OA\Property(property: "id_producto", type: "integer", description: "Debe existir en productos."),
                 new OA\Property(property: "cantidad", type: "number", minimum: 0.01),
-                new OA\Property(property: "precio_unitario", type: "number", minimum: 0)
+                new OA\Property(property: "precio_unitario", type: "number", minimum: 0),
+                new OA\Property(property: "especificaciones", type: "string", description: "Especificaciones del detalle del pedido.")
             ]
         )
     ),

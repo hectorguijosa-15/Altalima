@@ -672,13 +672,18 @@
                                     "precio_unitario": {
                                         "type": "number",
                                         "minimum": 0
+                                    },
+                                    "especificaciones": {
+                                        "type": "string",
+                                        "description": "Especificaciones del detalle del pedido."
                                     }
                                 },
                                 "required": [
                                     "id_pedido",
                                     "id_producto",
                                     "cantidad",
-                                    "precio_unitario"
+                                    "precio_unitario",
+                                    "especificaciones"
                                 ]
                             }
                         }
@@ -746,13 +751,18 @@
                                     "precio_unitario": {
                                         "type": "number",
                                         "minimum": 0
+                                    },
+                                    "especificaciones": {
+                                        "type": "string",
+                                        "description": "Especificaciones del detalle del pedido."
                                     }
                                 },
                                 "required": [
                                     "id_pedido",
                                     "id_producto",
                                     "cantidad",
-                                    "precio_unitario"
+                                    "precio_unitario",
+                                    "especificaciones"
                                 ]
                             }
                         }
