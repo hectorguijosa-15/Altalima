@@ -16,19 +16,40 @@ use OpenApi\Attributes as OA;
 class ProductoController extends Controller
 {
     use AuthorizesRequests;
-    
+
     #[OA\Get(
-    path: "/api/productos",
-    summary: "Obtener todos los productos",
-    tags: ["Productos"],
-    security: [["sanctum" => []]],
-    responses: [
-        new OA\Response(response: 200, description: "Consulta exitosa"),
-        new OA\Response(response: 401, description: "No autenticado"),
-        new OA\Response(response: 403, description: "Acceso denegado")
-    ]
-)]
-#[OA\Post(
+        path: "/api/productos",
+        summary: "Obtener todos los productos",
+        tags: ["Productos"],
+        security: [["sanctum" => []]],
+        responses: [
+            new OA\Response(response: 200, description: "Consulta exitosa"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado")
+        ]
+    )]
+    #[OA\Get(
+        path: "/api/productos/{producto}",
+        summary: "Consultar un registro - Productos",
+        tags: ["Productos"],
+        security: [["sanctum" => []]],
+        parameters: [
+            new OA\Parameter(
+                name: "producto",
+                in: "path",
+                required: true,
+                description: "Identificador del registro",
+                schema: new OA\Schema(type: "integer", example: 1)
+            )
+        ],
+        responses: [
+            new OA\Response(response: 200, description: "Consulta exitosa"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado"),
+            new OA\Response(response: 404, description: "Registro no encontrado")
+        ]
+    )]
+    #[OA\Post(
         path: "/api/productos",
         summary: "Registrar un nuevo registro - Productos",
         tags: ["Productos"],

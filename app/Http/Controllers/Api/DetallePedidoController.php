@@ -15,7 +15,8 @@ use OpenApi\Attributes as OA;
 class DetallePedidoController extends Controller
 {
     use AuthorizesRequests;
-      #[OA\Get(
+
+    #[OA\Get(
         path: "/api/detalle-pedidos",
         summary: "Consultar todos los registros - Detalles de pedido",
         tags: ["Detalles de pedido"],
@@ -24,6 +25,27 @@ class DetallePedidoController extends Controller
             new OA\Response(response: 200, description: "Operación exitosa"),
             new OA\Response(response: 401, description: "No autenticado"),
             new OA\Response(response: 403, description: "Acceso denegado")
+        ]
+    )]
+    #[OA\Get(
+        path: "/api/detalle-pedidos/{detallePedido}",
+        summary: "Consultar un registro - Detalles de pedido",
+        tags: ["Detalles de pedido"],
+        security: [["sanctum" => []]],
+        parameters: [
+            new OA\Parameter(
+                name: "detallePedido",
+                in: "path",
+                required: true,
+                description: "Identificador del registro",
+                schema: new OA\Schema(type: "integer", example: 1)
+            )
+        ],
+        responses: [
+            new OA\Response(response: 200, description: "Consulta exitosa"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado"),
+            new OA\Response(response: 404, description: "Registro no encontrado")
         ]
     )]
     #[OA\Post(
@@ -35,7 +57,7 @@ class DetallePedidoController extends Controller
             required: true,
             content: new OA\JsonContent(
                 type: "object",
-                required: ["id_pedido", "id_producto", "cantidad", "precio_unitario","especificaciones"],
+                required: ["id_pedido", "id_producto", "cantidad", "precio_unitario", "especificaciones"],
                 properties: [
                     new OA\Property(property: "id_pedido", type: "integer", description: "Debe existir en pedidos."),
                     new OA\Property(property: "id_producto", type: "integer", description: "Debe existir en productos."),
@@ -52,64 +74,63 @@ class DetallePedidoController extends Controller
             new OA\Response(response: 422, description: "Datos inválidos")
         ]
     )]
-   #[OA\Put(
-    path: "/api/detalle-pedidos/{detallePedido}",
-    summary: "Actualizar un registro - Detalles de pedido",
-    tags: ["Detalles de pedido"],
-    security: [["sanctum" => []]],
-    parameters: [
-        new OA\Parameter(
-            name: "detallePedido",
-            in: "path",
+    #[OA\Put(
+        path: "/api/detalle-pedidos/{detallePedido}",
+        summary: "Actualizar un registro - Detalles de pedido",
+        tags: ["Detalles de pedido"],
+        security: [["sanctum" => []]],
+        parameters: [
+            new OA\Parameter(
+                name: "detallePedido",
+                in: "path",
+                required: true,
+                description: "Identificador del registro",
+                schema: new OA\Schema(type: "integer", example: 1)
+            )
+        ],
+        requestBody: new OA\RequestBody(
             required: true,
-            description: "Identificador del registro",
-            schema: new OA\Schema(type: "integer", example: 1)
-        )
-    ],
-    requestBody: new OA\RequestBody(
-        required: true,
-        content: new OA\JsonContent(
-            type: "object",
-            required: ["id_pedido", "id_producto", "cantidad", "precio_unitario","especificaciones"],
-            properties: [
-                new OA\Property(property: "id_pedido", type: "integer", description: "Debe existir en pedidos."),
-                new OA\Property(property: "id_producto", type: "integer", description: "Debe existir en productos."),
-                new OA\Property(property: "cantidad", type: "number", minimum: 0.01),
-                new OA\Property(property: "precio_unitario", type: "number", minimum: 0),
-                new OA\Property(property: "especificaciones", type: "string", description: "Especificaciones del detalle del pedido.")
-            ]
-        )
-    ),
-    responses: [
-        new OA\Response(response: 200, description: "Operación exitosa"),
-        new OA\Response(response: 401, description: "No autenticado"),
-        new OA\Response(response: 403, description: "Acceso denegado"),
-        new OA\Response(response: 404, description: "Registro no encontrado"),
-        new OA\Response(response: 422, description: "Datos inválidos")
-    ]
-)]
-
-   #[OA\Delete(
-    path: "/api/detalle-pedidos/{detallePedido}",
-    summary: "Eliminar un registro - Detalles de pedido",
-    tags: ["Detalles de pedido"],
-    security: [["sanctum" => []]],
-    parameters: [
-        new OA\Parameter(
-            name: "detallePedido",
-            in: "path",
-            required: true,
-            description: "Identificador del registro",
-            schema: new OA\Schema(type: "integer", example: 1)
-        )
-    ],
-    responses: [
-        new OA\Response(response: 204, description: "Registro eliminado"),
-        new OA\Response(response: 401, description: "No autenticado"),
-        new OA\Response(response: 403, description: "Acceso denegado"),
-        new OA\Response(response: 404, description: "Registro no encontrado")
-    ]
-)]
+            content: new OA\JsonContent(
+                type: "object",
+                required: ["id_pedido", "id_producto", "cantidad", "precio_unitario", "especificaciones"],
+                properties: [
+                    new OA\Property(property: "id_pedido", type: "integer", description: "Debe existir en pedidos."),
+                    new OA\Property(property: "id_producto", type: "integer", description: "Debe existir en productos."),
+                    new OA\Property(property: "cantidad", type: "number", minimum: 0.01),
+                    new OA\Property(property: "precio_unitario", type: "number", minimum: 0),
+                    new OA\Property(property: "especificaciones", type: "string", description: "Especificaciones del detalle del pedido.")
+                ]
+            )
+        ),
+        responses: [
+            new OA\Response(response: 200, description: "Operación exitosa"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado"),
+            new OA\Response(response: 404, description: "Registro no encontrado"),
+            new OA\Response(response: 422, description: "Datos inválidos")
+        ]
+    )]
+    #[OA\Delete(
+        path: "/api/detalle-pedidos/{detallePedido}",
+        summary: "Eliminar un registro - Detalles de pedido",
+        tags: ["Detalles de pedido"],
+        security: [["sanctum" => []]],
+        parameters: [
+            new OA\Parameter(
+                name: "detallePedido",
+                in: "path",
+                required: true,
+                description: "Identificador del registro",
+                schema: new OA\Schema(type: "integer", example: 1)
+            )
+        ],
+        responses: [
+            new OA\Response(response: 204, description: "Registro eliminado"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado"),
+            new OA\Response(response: 404, description: "Registro no encontrado")
+        ]
+    )]
     public function index()
     {
         $this->authorize('Ver pedidos', DetallePedido::class);

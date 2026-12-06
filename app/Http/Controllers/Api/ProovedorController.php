@@ -12,21 +12,44 @@ use App\Http\Requests\UpdateProovedorRequest;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Symfony\Component\HttpFoundation\Response;
 use OpenApi\Attributes as OA;
+
 class ProovedorController extends Controller
 {
     use AuthorizesRequests;
+
     #[OA\Get(
-    path: "/api/proovedores",
-    summary: "Obtener todos los proveedores",
-    tags: ["Proveedores"],
-    security: [["sanctum" => []]],
-    responses: [
-        new OA\Response(response: 200, description: "Consulta exitosa"),
-        new OA\Response(response: 401, description: "No autenticado"),
-        new OA\Response(response: 403, description: "Acceso denegado")
-    ]
-)]
- #[OA\Post(
+        path: "/api/proovedores",
+        summary: "Obtener todos los proveedores",
+        tags: ["Proveedores"],
+        security: [["sanctum" => []]],
+        responses: [
+            new OA\Response(response: 200, description: "Consulta exitosa"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado")
+        ]
+    )]
+    #[OA\Get(
+        path: "/api/proovedores/{proovedor}",
+        summary: "Consultar un registro - Proveedores",
+        tags: ["Proveedores"],
+        security: [["sanctum" => []]],
+        parameters: [
+            new OA\Parameter(
+                name: "proovedor",
+                in: "path",
+                required: true,
+                description: "Identificador del registro",
+                schema: new OA\Schema(type: "integer", example: 1)
+            )
+        ],
+        responses: [
+            new OA\Response(response: 200, description: "Consulta exitosa"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado"),
+            new OA\Response(response: 404, description: "Registro no encontrado")
+        ]
+    )]
+    #[OA\Post(
         path: "/api/proovedores",
         summary: "Registrar un nuevo registro - Proveedores",
         tags: ["Proveedores"],

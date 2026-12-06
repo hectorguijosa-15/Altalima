@@ -12,21 +12,44 @@ use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use OpenApi\Attributes as OA;
+
 class PedidoController extends Controller
 {
     use AuthorizesRequests;
-     #[OA\Get(
-    path: "/api/pedidos",
-    summary: "Obtener todos los pedidos",
-    tags: ["Pedidos"],
-    security: [["sanctum" => []]],
-    responses: [
-        new OA\Response(response: 200, description: "Consulta exitosa"),
-        new OA\Response(response: 401, description: "No autenticado"),
-        new OA\Response(response: 403, description: "Acceso denegado")
-    ]
-)]
- #[OA\Post(
+
+    #[OA\Get(
+        path: "/api/pedidos",
+        summary: "Obtener todos los pedidos",
+        tags: ["Pedidos"],
+        security: [["sanctum" => []]],
+        responses: [
+            new OA\Response(response: 200, description: "Consulta exitosa"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado")
+        ]
+    )]
+    #[OA\Get(
+        path: "/api/pedidos/{pedido}",
+        summary: "Consultar un registro - Pedidos",
+        tags: ["Pedidos"],
+        security: [["sanctum" => []]],
+        parameters: [
+            new OA\Parameter(
+                name: "pedido",
+                in: "path",
+                required: true,
+                description: "Identificador del registro",
+                schema: new OA\Schema(type: "integer", example: 1)
+            )
+        ],
+        responses: [
+            new OA\Response(response: 200, description: "Consulta exitosa"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado"),
+            new OA\Response(response: 404, description: "Registro no encontrado")
+        ]
+    )]
+    #[OA\Post(
         path: "/api/pedidos",
         summary: "Registrar un nuevo registro - Pedidos",
         tags: ["Pedidos"],
@@ -52,7 +75,7 @@ class PedidoController extends Controller
             new OA\Response(response: 422, description: "Datos inválidos")
         ]
     )]
-     #[OA\Put(
+    #[OA\Put(
         path: "/api/pedidos/{pedido}",
         summary: "Actualizar un registro - Pedidos",
         tags: ["Pedidos"],
@@ -88,7 +111,7 @@ class PedidoController extends Controller
             new OA\Response(response: 422, description: "Datos inválidos")
         ]
     )]
-      #[OA\Delete(
+    #[OA\Delete(
         path: "/api/pedidos/{pedido}",
         summary: "Eliminar un registro - Pedidos",
         tags: ["Pedidos"],

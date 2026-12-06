@@ -11,6 +11,7 @@ use App\Http\Resources\PagoResource;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Symfony\Component\HttpFoundation\Response;
 use OpenApi\Attributes as OA;
+
 class PagoController extends Controller
 {
     use AuthorizesRequests;
@@ -24,6 +25,27 @@ class PagoController extends Controller
             new OA\Response(response: 200, description: "Consulta exitosa"),
             new OA\Response(response: 401, description: "No autenticado"),
             new OA\Response(response: 403, description: "Acceso denegado")
+        ]
+    )]
+    #[OA\Get(
+        path: "/api/pagos/{pago}",
+        summary: "Consultar un registro - Pagos",
+        tags: ["Pagos"],
+        security: [["sanctum" => []]],
+        parameters: [
+            new OA\Parameter(
+                name: "pago",
+                in: "path",
+                required: true,
+                description: "Identificador del registro",
+                schema: new OA\Schema(type: "integer", example: 1)
+            )
+        ],
+        responses: [
+            new OA\Response(response: 200, description: "Consulta exitosa"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado"),
+            new OA\Response(response: 404, description: "Registro no encontrado")
         ]
     )]
     #[OA\Post(
@@ -52,7 +74,7 @@ class PagoController extends Controller
             new OA\Response(response: 422, description: "Datos inválidos")
         ]
     )]
-     #[OA\Put(
+    #[OA\Put(
         path: "/api/pagos/{pago}",
         summary: "Actualizar un registro - Pagos",
         tags: ["Pagos"],

@@ -105,6 +105,44 @@
             }
         },
         "/api/clientes/{cliente}": {
+            "get": {
+                "tags": [
+                    "Clientes"
+                ],
+                "summary": "Consultar un registro - Clientes",
+                "operationId": "bce057cb9ce5956a01efdd208928ac6a",
+                "parameters": [
+                    {
+                        "name": "cliente",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Consulta exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
             "put": {
                 "tags": [
                     "Clientes"
@@ -303,6 +341,44 @@
             }
         },
         "/api/compras/{compra}": {
+            "get": {
+                "tags": [
+                    "Compras"
+                ],
+                "summary": "Consultar un registro - Compras",
+                "operationId": "4ff880e1be37d566ab28bf5806d0dfef",
+                "parameters": [
+                    {
+                        "name": "compra",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Consulta exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
             "put": {
                 "tags": [
                     "Compras"
@@ -507,6 +583,44 @@
             }
         },
         "/api/detalle-compras/{detalleCompra}": {
+            "get": {
+                "tags": [
+                    "Detalles de compra"
+                ],
+                "summary": "Consultar un registro - Detalles de compra",
+                "operationId": "a9e068f6236580b38872485c74924532",
+                "parameters": [
+                    {
+                        "name": "detalleCompra",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Consulta exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
             "put": {
                 "tags": [
                     "Detalles de compra"
@@ -712,6 +826,44 @@
             }
         },
         "/api/detalle-pedidos/{detallePedido}": {
+            "get": {
+                "tags": [
+                    "Detalles de pedido"
+                ],
+                "summary": "Consultar un registro - Detalles de pedido",
+                "operationId": "790d6858360ad5d7365021fe7117bb15",
+                "parameters": [
+                    {
+                        "name": "detallePedido",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Consulta exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
             "put": {
                 "tags": [
                     "Detalles de pedido"
@@ -858,28 +1010,6 @@
                 }
             }
         },
-        "/api/logout": {
-            "post": {
-                "tags": [
-                    "Autenticación"
-                ],
-                "summary": "Cerrar sesión",
-                "operationId": "f7c1dc3ae7d23a9404250227af4dae78",
-                "responses": {
-                    "200": {
-                        "description": "Sesión cerrada"
-                    },
-                    "401": {
-                        "description": "Usuario no autenticado"
-                    }
-                },
-                "security": [
-                    {
-                        "sanctum": []
-                    }
-                ]
-            }
-        },
         "/api/materiales": {
             "get": {
                 "tags": [
@@ -971,6 +1101,44 @@
             }
         },
         "/api/materiales/{material}": {
+            "get": {
+                "tags": [
+                    "Materiales"
+                ],
+                "summary": "Consultar un registro - Materiales",
+                "operationId": "9844c3cfc4e619553a2242d780d47676",
+                "parameters": [
+                    {
+                        "name": "material",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Consulta exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
             "put": {
                 "tags": [
                     "Materiales"
@@ -1190,6 +1358,44 @@
             }
         },
         "/api/movimientos/{movimiento}": {
+            "get": {
+                "tags": [
+                    "Movimientos de Inventario"
+                ],
+                "summary": "Consultar un registro - Movimientos de Inventario",
+                "operationId": "a80038978a68d395a7afa81b507dd479",
+                "parameters": [
+                    {
+                        "name": "movimiento",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Consulta exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
             "put": {
                 "tags": [
                     "Movimientos de Inventario"
@@ -1417,6 +1623,44 @@
             }
         },
         "/api/pagos/{pago}": {
+            "get": {
+                "tags": [
+                    "Pagos"
+                ],
+                "summary": "Consultar un registro - Pagos",
+                "operationId": "3958eed50361ac574937a1bda7216d6c",
+                "parameters": [
+                    {
+                        "name": "pago",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Consulta exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
             "put": {
                 "tags": [
                     "Pagos"
@@ -1642,6 +1886,44 @@
             }
         },
         "/api/pedidos/{pedido}": {
+            "get": {
+                "tags": [
+                    "Pedidos"
+                ],
+                "summary": "Consultar un registro - Pedidos",
+                "operationId": "124adb025f5481dfb4da08be8acb40b4",
+                "parameters": [
+                    {
+                        "name": "pedido",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Consulta exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
             "put": {
                 "tags": [
                     "Pedidos"
@@ -1868,6 +2150,44 @@
             }
         },
         "/api/productos/{producto}": {
+            "get": {
+                "tags": [
+                    "Productos"
+                ],
+                "summary": "Consultar un registro - Productos",
+                "operationId": "14cd1fbc8a9615beb277751733aff605",
+                "parameters": [
+                    {
+                        "name": "producto",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Consulta exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
             "put": {
                 "tags": [
                     "Productos"
@@ -2076,6 +2396,44 @@
             }
         },
         "/api/proovedores/{proovedor}": {
+            "get": {
+                "tags": [
+                    "Proveedores"
+                ],
+                "summary": "Consultar un registro - Proveedores",
+                "operationId": "e09e104e00d1c956e05298301da97b64",
+                "parameters": [
+                    {
+                        "name": "proovedor",
+                        "in": "path",
+                        "description": "Identificador del registro",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Consulta exitosa"
+                    },
+                    "401": {
+                        "description": "No autenticado"
+                    },
+                    "403": {
+                        "description": "Acceso denegado"
+                    },
+                    "404": {
+                        "description": "Registro no encontrado"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
             "put": {
                 "tags": [
                     "Proveedores"

@@ -26,7 +26,7 @@ class LoginController extends Controller
             new OA\Response(response: 200, description: "Inicio de sesión exitoso"),
             new OA\Response(response: 401, description: "Credenciales inválidas")
         ]
-)]
+    )]
     public function store(Request $request)
     {
         $request->validate([
@@ -52,16 +52,7 @@ class LoginController extends Controller
             ],
         ], Response::HTTP_OK);
     }
-    #[OA\Post(
-        path: "/api/logout",
-        summary: "Cerrar sesión",
-        tags: ["Autenticación"],
-        security: [["sanctum" => []]],
-        responses: [
-            new OA\Response(response: 200, description: "Sesión cerrada"),
-            new OA\Response(response: 401, description: "Usuario no autenticado")
-        ]
-    )]
+
     public function destroy(Request $request)
     {
         $request->user()->currentAccessToken()->delete();

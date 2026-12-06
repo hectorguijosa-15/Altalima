@@ -15,18 +15,40 @@ use OpenApi\Attributes as OA;
 class MaterialController extends Controller
 {
     use AuthorizesRequests;
-     #[OA\Get(
-    path: "/api/materiales",
-    summary: "Obtener todos los materiales",
-    tags: ["Materiales"],
-    security: [["sanctum" => []]],
-    responses: [
-        new OA\Response(response: 200, description: "Consulta exitosa"),
-        new OA\Response(response: 401, description: "No autenticado"),
-        new OA\Response(response: 403, description: "Acceso denegado")
-    ]
-)]
- #[OA\Post(
+
+    #[OA\Get(
+        path: "/api/materiales",
+        summary: "Obtener todos los materiales",
+        tags: ["Materiales"],
+        security: [["sanctum" => []]],
+        responses: [
+            new OA\Response(response: 200, description: "Consulta exitosa"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado")
+        ]
+    )]
+    #[OA\Get(
+        path: "/api/materiales/{material}",
+        summary: "Consultar un registro - Materiales",
+        tags: ["Materiales"],
+        security: [["sanctum" => []]],
+        parameters: [
+            new OA\Parameter(
+                name: "material",
+                in: "path",
+                required: true,
+                description: "Identificador del registro",
+                schema: new OA\Schema(type: "integer", example: 1)
+            )
+        ],
+        responses: [
+            new OA\Response(response: 200, description: "Consulta exitosa"),
+            new OA\Response(response: 401, description: "No autenticado"),
+            new OA\Response(response: 403, description: "Acceso denegado"),
+            new OA\Response(response: 404, description: "Registro no encontrado")
+        ]
+    )]
+    #[OA\Post(
         path: "/api/materiales",
         summary: "Registrar un nuevo registro - Materiales",
         tags: ["Materiales"],
