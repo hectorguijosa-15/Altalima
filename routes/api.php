@@ -16,13 +16,13 @@ use App\Http\Controllers\Api\ProductoController;
 use App\Http\Controllers\Api\ProovedorController;
 
 
-// Ruta pública: única que no requiere token (máx. 5 intentos por minuto)
+// Ruta pública: única que no requiere token 
 Route::post('login', [LoginController::class, 'store'])->middleware('throttle:5,1');
 
 Route::options('{all:.*}', function (){
     return response()->json([],200);
 });
-// Rutas protegidas con Sanctum: sin token => 401
+// Rutas protegidas con Sanctum
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('logout', [LoginController::class, 'destroy']);
 
