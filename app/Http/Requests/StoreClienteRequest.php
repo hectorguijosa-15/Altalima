@@ -20,12 +20,13 @@ class StoreClienteRequest extends FormRequest
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
-   public function rules(): array
+    public function rules(): array
     {
         return [
             'nombre' => 'required|string|max:255',
             'telefono' => 'required|string|max:255',
             'direccion' => 'required|string',
+            'correo' => 'required|email|max:255|unique:users,email',
         ];
     }
 }

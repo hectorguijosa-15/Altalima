@@ -12,7 +12,7 @@ class ClienteResource extends JsonResource
      *
      * @return array<string, mixed>
      */
-   public function toArray(Request $request): array
+    public function toArray(Request $request): array
     {
         return [
             'id' => $this->id_cliente,
@@ -21,6 +21,7 @@ class ClienteResource extends JsonResource
                 'nombre' => $this->nombre,
                 'telefono' => $this->telefono,
                 'direccion' => $this->direccion,
+                'correo' => $this->correo,
             ],
             'relaciones' => [
                 'pedidos' => $this->pedidos,

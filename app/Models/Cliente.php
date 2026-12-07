@@ -17,6 +17,7 @@ class Cliente extends Model
         'nombre',
         'telefono',
         'direccion',
+        'correo',
     ];
 
     public function user()

@@ -4,12 +4,15 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Cliente;
+use App\Models\User;
 
 use App\Http\Resources\ClienteCollection;
 use App\Http\Resources\ClienteResource;
 use App\Http\Requests\StoreClienteRequest;
 use App\Http\Requests\UpdateClienteRequest;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\Response;
 use OpenApi\Attributes as OA;
 
@@ -58,11 +61,12 @@ class ClienteController extends Controller
             required: true,
             content: new OA\JsonContent(
                 type: "object",
-                required: ["nombre", "telefono", "direccion"],
+                required: ["nombre", "telefono", "direccion", "correo"],
                 properties: [
                     new OA\Property(property: "nombre", type: "string", maxLength: 255),
                     new OA\Property(property: "telefono", type: "string", maxLength: 255),
-                    new OA\Property(property: "direccion", type: "string")
+                    new OA\Property(property: "direccion", type: "string"),
+                    new OA\Property(property: "correo", type: "string", format: "email", maxLength: 255)
                 ]
             )
         ),
@@ -91,11 +95,12 @@ class ClienteController extends Controller
             required: true,
             content: new OA\JsonContent(
                 type: "object",
-                required: ["nombre", "telefono", "direccion"],
+                required: ["nombre", "telefono", "direccion", "correo"],
                 properties: [
                     new OA\Property(property: "nombre", type: "string", maxLength: 255),
                     new OA\Property(property: "telefono", type: "string", maxLength: 255),
-                    new OA\Property(property: "direccion", type: "string")
+                    new OA\Property(property: "direccion", type: "string"),
+                    new OA\Property(property: "correo", type: "string", format: "email", maxLength: 255)
                 ]
             )
         ),
@@ -145,14 +150,47 @@ class ClienteController extends Controller
     public function store(StoreClienteRequest $request)
     {
         $this->authorize('Crear clientes', Cliente::class);
-        $cliente = Cliente::create($request->validated());
+
+        $data = $request->validated();
+
+        $cliente = DB::transaction(function () use ($data) {
+            $user = User::create([
+                'name' => $data['nombre'],
+                'email' => $data['correo'],
+                'password' => Hash::make(
+                    app()->environment('local', 'testing')
+                        ? 'password'
+                        : \Illuminate\Support\Str::random(32)
+                ),
+            ]);
+
+            $user->assignRole('Cliente');
+
+            $data['user_id'] = $user->id;
+
+            return Cliente::create($data);
+        });
+
         return response()->json(new ClienteResource($cliente), Response::HTTP_CREATED); // 201
     }
 
     public function update(UpdateClienteRequest $request, Cliente $cliente)
     {
         $this->authorize('Actualizar clientes', $cliente);
-        $cliente->update($request->validated());
+
+        $data = $request->validated();
+
+        DB::transaction(function () use ($cliente, $data) {
+            $cliente->update($data);
+
+            if ($cliente->user) {
+                $cliente->user->update([
+                    'name' => $data['nombre'],
+                    'email' => $data['correo'],
+                ]);
+            }
+        });
+
         return response()->json(new ClienteResource($cliente), Response::HTTP_OK); // 200
     }
 

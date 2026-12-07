@@ -12,7 +12,7 @@ class ClienteCollection extends ResourceCollection
      *
      * @return array<int|string, mixed>
      */
-   public function toArray(Request $request): array
+    public function toArray(Request $request): array
     {
         return $this->collection->map(function ($cliente) {
             return [
@@ -22,6 +22,7 @@ class ClienteCollection extends ResourceCollection
                     'nombre' => $cliente->nombre,
                     'telefono' => $cliente->telefono,
                     'direccion' => $cliente->direccion,
+                    'correo' => $cliente->correo,
                 ],
             ];
         })->toArray();

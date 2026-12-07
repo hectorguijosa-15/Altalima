@@ -21,6 +21,7 @@ class ClienteFactory extends Factory
             'nombre' => $this->faker->name(),
             'telefono' => $this->faker->phoneNumber(),
             'direccion' => $this->faker->address(),
+            'correo' => $this->faker->safeEmail(),
         ];
     }
 }

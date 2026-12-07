@@ -44,7 +44,11 @@ class DatabaseSeeder extends Seeder
 
         // Cada cliente queda ligado a un usuario con rol Cliente
         $clientes = Cliente::factory(10)->create()->each(function ($cliente, $i) use ($usuariosCliente) {
-            $cliente->update(['user_id' => $usuariosCliente[$i]->id]);
+            $cliente->update([
+                'user_id' => $usuariosCliente[$i]->id,
+                'nombre' => $usuariosCliente[$i]->name,
+                'correo' => $usuariosCliente[$i]->email,
+            ]);
         });
 
         Proovedor::factory(10)->create();

@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateClienteRequest extends FormRequest
 {
@@ -20,12 +21,20 @@ class UpdateClienteRequest extends FormRequest
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
-   public function rules(): array
+    public function rules(): array
     {
+        $cliente = $this->route('cliente');
+
         return [
             'nombre' => 'required|string|max:255',
             'telefono' => 'required|string|max:255',
             'direccion' => 'required|string',
+            'correo' => [
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('users', 'email')->ignore($cliente->user_id),
+            ],
         ];
     }
 }

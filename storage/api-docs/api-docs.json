@@ -71,12 +71,18 @@
                                     },
                                     "direccion": {
                                         "type": "string"
+                                    },
+                                    "correo": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "maxLength": 255
                                     }
                                 },
                                 "required": [
                                     "nombre",
                                     "telefono",
-                                    "direccion"
+                                    "direccion",
+                                    "correo"
                                 ]
                             }
                         }
@@ -177,12 +183,18 @@
                                     },
                                     "direccion": {
                                         "type": "string"
+                                    },
+                                    "correo": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "maxLength": 255
                                     }
                                 },
                                 "required": [
                                     "nombre",
                                     "telefono",
-                                    "direccion"
+                                    "direccion",
+                                    "correo"
                                 ]
                             }
                         }

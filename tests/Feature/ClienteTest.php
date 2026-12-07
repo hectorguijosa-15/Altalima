@@ -2,6 +2,7 @@
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Facades\Hash;
 use Symfony\Component\HttpFoundation\Response;
 use Tests\TestCase;
 
@@ -34,6 +35,7 @@ test('index', function () {
                         'nombre',
                         'telefono',
                         'direccion',
+                        'correo',
                     ]
                 ]
             ]
@@ -60,6 +62,7 @@ test('show', function () {
                     'nombre',
                     'telefono',
                     'direccion',
+                    'correo',
                 ],
                 'relaciones' => [
                     'pedidos',
@@ -69,7 +72,7 @@ test('show', function () {
 });
 
 
-// Prueba para registrar un cliente y comprobar que existe en la base de datos
+// Prueba para registrar un cliente y comprobar su cuenta de usuario
 test('store', function () {
     $this->artisan('db:seed', ['--class' => 'RolSeeder']);
 
@@ -79,6 +82,7 @@ test('store', function () {
         'nombre' => $this->faker->name(),
         'telefono' => $this->faker->phoneNumber(),
         'direccion' => $this->faker->address(),
+        'correo' => $this->faker->safeEmail(),
     ];
 
     $response = $this->postJson('/api/clientes', $data);
@@ -91,32 +95,53 @@ test('store', function () {
                 'nombre',
                 'telefono',
                 'direccion',
+                'correo',
             ],
             'relaciones' => [
                 'pedidos',
             ]
         ]);
 
+    $this->assertDatabaseHas('users', [
+        'name' => $data['nombre'],
+        'email' => $data['correo'],
+    ]);
+
+    $user = User::where('email', $data['correo'])->first();
+
+    $this->assertNotNull($user);
+    $this->assertTrue($user->hasRole('Cliente'));
+    $this->assertTrue(Hash::check('password', $user->password));
+
     $this->assertDatabaseHas('clientes', [
+        'user_id' => $user->id,
         'nombre' => $data['nombre'],
         'telefono' => $data['telefono'],
         'direccion' => $data['direccion'],
+        'correo' => $data['correo'],
     ]);
 });
 
 
-// Prueba para actualizar un cliente y verificar los cambios en la base de datos
+// Prueba para actualizar un cliente y su cuenta de usuario
 test('update', function () {
     $this->artisan('db:seed', ['--class' => 'RolSeeder']);
 
     Sanctum::actingAs(User::factory()->create()->assignRole('Trabajador'));
 
-    $cliente = Cliente::factory()->create();
+    $user = User::factory()->create()->assignRole('Cliente');
+
+    $cliente = Cliente::factory()->create([
+        'user_id' => $user->id,
+        'nombre' => $user->name,
+        'correo' => $user->email,
+    ]);
 
     $data = [
         'nombre' => 'Cliente actualizado',
         'telefono' => '7861234567',
         'direccion' => 'Direccion actualizada',
+        'correo' => 'clienteactualizado@example.com',
     ];
 
     $response = $this->putJson("/api/clientes/{$cliente->id_cliente}", $data);
@@ -129,6 +154,7 @@ test('update', function () {
                 'nombre',
                 'telefono',
                 'direccion',
+                'correo',
             ],
             'relaciones' => [
                 'pedidos',
@@ -140,6 +166,13 @@ test('update', function () {
         'nombre' => 'Cliente actualizado',
         'telefono' => '7861234567',
         'direccion' => 'Direccion actualizada',
+        'correo' => 'clienteactualizado@example.com',
+    ]);
+
+    $this->assertDatabaseHas('users', [
+        'id' => $user->id,
+        'name' => 'Cliente actualizado',
+        'email' => 'clienteactualizado@example.com',
     ]);
 });
 
